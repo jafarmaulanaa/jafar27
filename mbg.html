@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jafar27 - Web Simulasi Edukasi</title>
+    <style>
+        /* Reset margin dan padding bawaan */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+        }
+
+        /* Bagian Navigasi / Header */
+        header {
+            background-color: #1a1a1a;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .auth-buttons button {
+            padding: 10px 20px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: opacity 0.2s;
+        }
+
+        .auth-buttons button:hover {
+            opacity: 0.8;
+        }
+
+        .btn-login { background-color: #333333; color: #ffffff; }
+        .btn-register { background-color: #ffd700; color: #000000; }
+
+        /* --- ANIMASI TEKS --- */
+        @keyframes glowText {
+            0% { text-shadow: 0 0 5px #ffd700; transform: scale(1); }
+            50% { text-shadow: 0 0 20px #ff8c00, 0 0 30px #ff0000; transform: scale(1.05); }
+            100% { text-shadow: 0 0 5px #ffd700; transform: scale(1); }
+        }
+
+        /* Bagian Banner Utama (Hero Section) */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, #1a1a1a 0%, #121212 100%);
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            color: #ffd700;
+            margin-bottom: 15px;
+            /* Memasukkan animasi ke teks h1 */
+            animation: glowText 2s infinite alternate ease-in-out;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Bagian Daftar Permainan */
+        .games-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 40px 20px 10px;
+            flex-wrap: wrap;
+        }
+
+        .game-card {
+            background-color: #1a1a1a;
+            width: 220px;
+            padding: 25px 20px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid #333333;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffd700;
+        }
+
+        .game-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .game-card h3 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .btn-play {
+            background-color: #e60000;
+            color: #ffffff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            text-transform: uppercase;
+        }
+
+        .btn-play:hover { background-color: #ff1a1a; }
+
+        /* KOTAK HASIL PERMAINAN */
+        #result-box {
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #222;
+            color: #fff;
+            max-width: 400px;
+            text-align: center;
+            border-radius: 8px;
+            border: 2px dashed #ffd700;
+            display: none; /* Disembunyikan sampai tombol diklik */
+            font-size: 20px;
+        }
+
+        /* Bagian Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #0a0a0a;
+            color: #666666;
+            font-size: 13px;
+            border-top: 1px solid #222222;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Jafar27</div>
+        <div class="auth-buttons">
+            <button class="btn-login">Masuk</button>
+            <button class="btn-register">Daftar</button>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Selamat Datang di Jafar27</h1>
+        <p>Platform Simulasi Antarmuka Web. Dibuat khusus untuk tujuan pembelajaran struktur HTML, CSS, & JavaScript.</p>
+    </div>
+
+    <div class="games-container">
+        <div class="game-card">
+            <div class="game-icon">🎰</div>
+            <h3>Simulasi Spin</h3>
+            <button class="btn-play" onclick="mainSpin()">Coba Main</button>
+        </div>
+        <div class="game-card">
+            <div class="game-icon">🃏</div>
+            <h3>Kartu Virtual</h3>
+            <button class="btn-play" onclick="mainKartu()">Coba Main</button>
+        </div>
+        <div class="game-card">
+            <div class="game-icon">🎲</div>
+            <h3>Tebak Dadu</h3>
+            <button class="btn-play" onclick="mainDadu()">Coba Main</button>
+        </div>
+        <div class="game-card">
+            <div class="game-icon">⚽</div>
+            <h3>Tebak Skor</h3>
+            <button class="btn-play" onclick="mainSkor()">Coba Main</button>
+        </div>
+    </div>
+
+    <div id="result-box">
+        </div>
+
+    <footer>
+        <p>&copy; 2026 Jafar27 UI Concept. Hanya mock-up edukasional. Tidak ada sistem server atau fungsi transaksi asli di balik web ini.</p>
+    </footer>
+
+    <script>
+        // Mengambil elemen kotak hasil dari HTML
+        const kotakHasil = document.getElementById('result-box');
+
+        // Fungsi untuk menampilkan kotak dan mengubah isinya
+        function tampilkanHasil(teksHtml) {
+            kotakHasil.style.display = 'block'; // Memunculkan kotak
+            kotakHasil.innerHTML = teksHtml;    // Mengisi teks
+        }
+
+        // Logika Game 1: Simulasi Spin (Mencari 3 simbol acak)
+        function mainSpin() {
+            const simbol = ['🍎', '🍒', '💎', '🔔', '🍉'];
+            let hasil = '';
+            for(let i = 0; i < 3; i++) {
+                // Mengambil simbol acak dari array
+                let indeksAcak = Math.floor(Math.random() * simbol.length);
+                hasil += simbol[indeksAcak] + ' ';
+            }
+            tampilkanHasil('Hasil Spin Kamu: <br><br><span style="font-size:35px; letter-spacing: 10px;">' + hasil + '</span>');
+        }
+
+        // Logika Game 2: Kartu Virtual (Angka + Jenis Kartu)
+        function mainKartu() {
+            const nilai = ['As', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King'];
+            const jenis = ['♠️ (Sekop)', '♥️ (Hati)', '♣️ (Keriting)', '♦️ (Wajik)'];
+            
+            let n = nilai[Math.floor(Math.random() * nilai.length)];
+            let j = jenis[Math.floor(Math.random() * jenis.length)];
+            
+            tampilkanHasil('Kartu yang kamu dapat: <br><br><span style="color:#ffd700; font-size: 25px; font-weight: bold;">' + n + ' ' + j + '</span>');
+        }
+
+        // Logika Game 3: Tebak Dadu (Angka 1-6)
+        function mainDadu() {
+            let dadu = Math.floor(Math.random() * 6) + 1; // Menghasilkan angka 1 sampai 6
+            tampilkanHasil('Hasil lemparan dadu: <br><br><span style="font-size:40px; color:#ffd700;">' + dadu + '</span>');
+        }
+
+        // Logika Game 4: Tebak Skor (Angka 0-4)
+        function mainSkor() {
+            let skorKandang = Math.floor(Math.random() * 5);
+            let skorTandang = Math.floor(Math.random() * 5);
+            tampilkanHasil('Simulasi Skor Pertandingan: <br><br><span style="font-size:35px;">' + skorKandang + ' - ' + skorTandang + '</span>');
+        }
+    </script>
+
+</body>
+</html>
